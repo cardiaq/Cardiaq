@@ -1,0 +1,107 @@
+:root {
+  --bg: #07090d;
+  --card: #121821;
+  --danger: #e11d48;
+  --danger-2: #9f1239;
+  --accent: #38bdf8;
+  --text: #f8fafc;
+  --muted: #94a3b8;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: system-ui, -apple-system, sans-serif;
+}
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: grid;
+  grid-template-columns: 1fr 1fr auto;
+  gap: 8px;
+  padding: 10px;
+  background: #07090d;
+  border-bottom: 1px solid #1e293b;
+}
+.call-huge {
+  background: var(--danger);
+  color: #fff;
+  text-decoration: none;
+  font-weight: 900;
+  font-size: 1.15rem;
+  text-align: center;
+  padding: 14px 8px;
+  border-radius: 12px;
+}
+.call-huge.alt { background: var(--danger-2); }
+.speak-btn {
+  background: #1e293b;
+  color: #fff;
+  border: none;
+  border-radius: 12px;
+  padding: 0 14px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.wrap { max-width: 680px; margin: 0 auto; padding: 12px; display: grid; gap: 12px; }
+.grid-chips {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+.chip {
+  background: var(--card);
+  color: var(--text);
+  border: 2px solid #263244;
+  border-radius: 14px;
+  padding: 18px 12px;
+  font-size: 1.1rem;
+  font-weight: 800;
+  cursor: pointer;
+  text-align: left;
+}
+.chip.active { border-color: var(--danger); background: #261019; }
+.step-card {
+  background: var(--card);
+  border: 2px solid var(--accent);
+  border-radius: 18px;
+  padding: 20px;
+}
+.badge { font-size: 0.85rem; font-weight: 800; color: var(--accent); letter-spacing: 0.5px; }
+.big-step { margin: 10px 0 18px; font-size: 1.65rem; line-height: 1.25; }
+.nav-row { display: grid; grid-template-columns: 1fr 2fr; gap: 10px; }
+.nav-btn {
+  padding: 16px;
+  border-radius: 12px;
+  border: none;
+  font-size: 1.05rem;
+  font-weight: 800;
+  cursor: pointer;
+  background: #1e293b;
+  color: #fff;
+}
+.nav-btn.primary { background: var(--accent); color: #051018; }
+.row-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.mini-btn {
+  padding: 12px;
+  border-radius: 12px;
+  border: 1px solid #263244;
+  background: var(--card);
+  color: var(--text);
+  font-weight: 700;
+  cursor: pointer;
+}
+.status { font-size: 0.85rem; color: var(--muted); }
+.drawer { background: var(--card); border-radius: 14px; padding: 12px; border: 1px solid #1e293b; }
+.drawer textarea, .drawer input {
+  width: 100%;
+  margin-top: 8px;
+  padding: 10px;
+  border-radius: 10px;
+  border: 1px solid #263244;
+  background: #0b0f16;
+  color: var(--text);
+}
+.small { font-size: 0.82rem; color: var(--muted); margin: 8px 0 0; }
