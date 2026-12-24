@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PulseAid — Panic Mode</title>
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <a class="call-huge" href="tel:112">CALL 112</a>
+    <a class="call-huge alt" href="tel:108">CALL 108</a>
+    <button id="speakBtn" class="speak-btn" type="button">🔊 Read</button>
+  </header>
+
+  <main class="wrap">
+    <section class="grid-chips" aria-label="Instant emergencies">
+      <button class="chip" data-key="chest">❤️ Chest Pain</button>
+      <button class="chip" data-key="choking">😮‍💨 Choking</button>
+      <button class="chip" data-key="bleeding">🩸 Bleeding</button>
+      <button class="chip" data-key="cpr">⚡ Not Breathing</button>
+      <button class="chip" data-key="faint">🧠 Faint / Stroke</button>
+    </section>
+
+    <section class="step-card">
+      <div id="stepCounter" class="badge">TAP AN EMERGENCY ABOVE</div>
+      <h1 id="stepText" class="big-step">Call 112 or 108 now if someone is collapsing.</h1>
+      <div class="nav-row">
+        <button id="prevBtn" class="nav-btn" type="button">← Back</button>
+        <button id="nextBtn" class="nav-btn primary" type="button">Next Step →</button>
+      </div>
+    </section>
+
+    <div class="row-actions">
+      <button id="micBtn" class="mini-btn" type="button">🎤 Speak</button>
+      <button id="copyBtn" class="mini-btn" type="button">📋 Copy for Doctor</button>
+    </div>
+    <div id="status" class="status">Offline ready • Not a doctor</div>
+
+    <details class="drawer">
+      <summary>More (Typed input, API key, disclaimer)</summary>
+      <p class="small">Not a doctor or diagnosis. Follow dispatch instructions.</p>
+      <textarea id="promptInput" placeholder="Optional typed note..."></textarea>
+      <button id="sendBtn" class="mini-btn" type="button">Match Note</button>
+      <input id="apiKeyInput" type="password" placeholder="Optional Gemini API key" />
+      <button id="saveKeyBtn" class="mini-btn" type="button">Save Key</button>
+    </details>
+  </main>
+
+  <script src="./script.js"></script>
+</body>
+</html>
