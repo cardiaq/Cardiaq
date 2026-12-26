@@ -1,0 +1,6 @@
+{
+  "name": "Cardiaq",
+  "short_name": "Cardiaq",
+  "start_url": "./",
+  "display": "standalone"
+}
