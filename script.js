@@ -111,10 +111,17 @@ function matchText(txt) {
   if (statusEl) statusEl.textContent = `Matched: ${currentKey.replace("_", " ")}`;
 }
 
-document.getElementById("sendBtn")?.addEventListener("click", () => matchText(promptInput?.value || ""));
+document.getElementById("sendBtn")?.addEventListener("click", () => {
+  const txt = promptInput?.value || "";
+  matchText(txt);
+  showCardiaqAI?.(txt);
+});
+
 document.getElementById("symptomForm")?.addEventListener("submit", (e) => {
   e.preventDefault();
-  matchText(promptInput?.value || "");
+  const txt = promptInput?.value || "";
+  matchText(txt);
+  showCardiaqAI?.(txt);
 });
 
 document.getElementById("copyBtn")?.addEventListener("click", async () => {
@@ -146,6 +153,7 @@ if (SR && micBtn) {
   rec.onresult = (e) => {
     const transcript = Array.from(e.results).map((r) => r[0].transcript).join("");
     if (promptInput) promptInput.value = transcript;
+    showCardiaqAI?.(transcript);
     matchText(transcript);
   };
   rec.onend = () => {
@@ -154,5 +162,16 @@ if (SR && micBtn) {
 } else if (micBtn) {
   micBtn.disabled = true;
 }
-
+async function showCardiaqAI(text) {
+  const cleaned = (text || "").trim();
+  if (!cleaned || typeof window.runCardiaqIntelligence !== "function") return;
+  const aiRes = await window.runCardiaqIntelligence(cleaned);
+  if (!aiRes) return;
+  const tag = document.getElementById("resultTag");
+  const title = document.getElementById("resultTitle");
+  const step = document.getElementById("resultStep");
+  if (tag) tag.textContent = aiRes.source;
+  if (title) title.textContent = aiRes.title;
+  if (step) step.innerHTML = aiRes.html;
+}
 renderStep(false);
