@@ -11,6 +11,16 @@ const PROTOCOLS = {
     "Cannot speak or breathe: 5 firm back blows between shoulder blades.",
     "Still blocked: 5 abdominal thrusts. Repeat until clear or collapse."
   ],
+  cut_wound: [
+    "Wash hands if possible, then rinse the cut under cool running water.",
+    "Press gently with clean cloth or gauze until bleeding slows.",
+    "Cover with a sterile bandage. Get urgent care if bleeding won't stop after 10 minutes or edges gape wide."
+  ],
+  burn: [
+    "Cool the burn under cool (not ice-cold) running water for 10–20 minutes.",
+    "Remove tight rings or watches before swelling starts. Do NOT pop blisters or put butter/oil on it.",
+    "Call 112 / 108 for large, deep, facial, electrical, or chemical burns."
+  ],
   bleeding: [
     "Call 112 / 108 on speaker.",
     "Press hard and straight on the wound with cloth. Do NOT lift soaked cloth.",
@@ -35,9 +45,11 @@ let stepIndex = 0;
 const stepCounter = document.getElementById("stepCounter");
 const stepText = document.getElementById("stepText");
 const statusEl = document.getElementById("status");
-const promptInput = document.getElementById("promptInput");
+const promptInput = document.getElementById("promptInput") || document.getElementById("symptomInput");
 const apiKeyInput = document.getElementById("apiKeyInput");
-apiKeyInput.value = localStorage.getItem("pulseaid_key") || "";
+if (apiKeyInput) {
+  apiKeyInput.value = localStorage.getItem("pulseaid_key") || "";
+}
 
 function speak(text) {
   if (!("speechSynthesis" in window)) return;
@@ -50,9 +62,18 @@ function speak(text) {
 function renderStep(shouldSpeak = false) {
   const list = PROTOCOLS[currentKey] || PROTOCOLS.chest;
   stepIndex = Math.max(0, Math.min(stepIndex, list.length - 1));
-  const label = `${currentKey.toUpperCase()} • STEP ${stepIndex + 1} OF ${list.length}`;
-  stepCounter.textContent = label;
-  stepText.textContent = list[stepIndex];
+  const label = `${currentKey.replace("_", " ").toUpperCase()} • STEP ${stepIndex + 1} OF ${list.length}`;
+
+  if (stepCounter) stepCounter.textContent = label;
+  if (stepText) stepText.textContent = list[stepIndex];
+
+  const tagEl = document.getElementById("resultTag");
+  const titleEl = document.getElementById("resultTitle");
+  const stepEl = document.getElementById("resultStep");
+  if (tagEl) tagEl.textContent = label;
+  if (titleEl) titleEl.textContent = currentKey.replace("_", " ").toUpperCase();
+  if (stepEl) stepEl.textContent = list[stepIndex];
+
   document.querySelectorAll(".chip").forEach((btn) => {
     btn.classList.toggle("active", btn.dataset.key === currentKey);
   });
@@ -67,55 +88,70 @@ document.querySelectorAll(".chip").forEach((btn) => {
   };
 });
 
-document.getElementById("nextBtn").onclick = () => { stepIndex++; renderStep(true); };
-document.getElementById("prevBtn").onclick = () => { stepIndex--; renderStep(true); };
-document.getElementById("speakBtn").onclick = () => renderStep(true);
+document.getElementById("nextBtn")?.addEventListener("click", () => { stepIndex++; renderStep(true); });
+document.getElementById("prevBtn")?.addEventListener("click", () => { stepIndex--; renderStep(true); });
+document.getElementById("nextStepBtn")?.addEventListener("click", () => { stepIndex++; renderStep(true); });
+document.getElementById("prevStepBtn")?.addEventListener("click", () => { stepIndex--; renderStep(true); });
+document.getElementById("speakBtn")?.addEventListener("click", () => renderStep(true));
 
 function matchText(txt) {
-  const t = txt.toLowerCase();
-  if (/chok/.test(t)) currentKey = "choking";
-  else if (/bleed|blood|cut/.test(t)) currentKey = "bleeding";
+  const t = (txt || "").toLowerCase().trim();
+  if (!t) return;
+
+  if (/chok|gag|airway/.test(t)) currentKey = "choking";
+  else if (/burn|scald|hot water|iron|flame|sunburn/.test(t)) currentKey = "burn";
+  else if (/spurting|heavy bleed|hemorrhage|deep bleed|lots of blood/.test(t)) currentKey = "bleeding";
+  else if (/cut|wound|scrape|scratch|slice|bleed|blood|glass/.test(t)) currentKey = "cut_wound";
   else if (/cpr|unconscious|not breath|collapse/.test(t)) currentKey = "cpr";
   else if (/stroke|faint|face|speech/.test(t)) currentKey = "faint";
   else currentKey = "chest";
+
   stepIndex = 0;
   renderStep(true);
+  if (statusEl) statusEl.textContent = `Matched: ${currentKey.replace("_", " ")}`;
 }
 
-document.getElementById("sendBtn").onclick = () => matchText(promptInput.value);
+document.getElementById("sendBtn")?.addEventListener("click", () => matchText(promptInput?.value || ""));
+document.getElementById("symptomForm")?.addEventListener("submit", (e) => {
+  e.preventDefault();
+  matchText(promptInput?.value || "");
+});
 
-document.getElementById("copyBtn").onclick = async () => {
-  const list = PROTOCOLS[currentKey];
+document.getElementById("copyBtn")?.addEventListener("click", async () => {
+  const list = PROTOCOLS[currentKey] || PROTOCOLS.chest;
   const note = [
     `EMERGENCY: ${currentKey.toUpperCase()}`,
     `Time: ${new Date().toLocaleTimeString()}`,
-    `Note: ${promptInput.value || "Voice/chip panic mode"}`,
+    `Note: ${promptInput?.value || "Voice/chip panic mode"}`,
     `Steps: ${list.join(" | ")}`
   ].join("\n");
   await navigator.clipboard.writeText(note);
-  statusEl.textContent = "Copied doctor summary.";
-};
+  if (statusEl) statusEl.textContent = "Copied doctor summary.";
+});
 
-document.getElementById("saveKeyBtn").onclick = () => {
+document.getElementById("saveKeyBtn")?.addEventListener("click", () => {
+  if (!apiKeyInput) return;
   localStorage.setItem("pulseaid_key", apiKeyInput.value.trim());
-  statusEl.textContent = "Key saved locally.";
-};
+  if (statusEl) statusEl.textContent = "Key saved locally.";
+});
 
 const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
-const micBtn = document.getElementById("micBtn");
-if (SR) {
+const micBtn = document.getElementById("micBtn") || document.getElementById("voiceSymptomBtn");
+if (SR && micBtn) {
   const rec = new SR();
   micBtn.onclick = () => {
-    statusEl.textContent = "Listening...";
+    if (statusEl) statusEl.textContent = "Listening...";
     rec.start();
   };
   rec.onresult = (e) => {
     const transcript = Array.from(e.results).map((r) => r[0].transcript).join("");
-    promptInput.value = transcript;
+    if (promptInput) promptInput.value = transcript;
     matchText(transcript);
   };
-  rec.onend = () => { statusEl.textContent = "Matched from voice."; };
-} else {
+  rec.onend = () => {
+    if (statusEl) statusEl.textContent = "Matched from voice.";
+  };
+} else if (micBtn) {
   micBtn.disabled = true;
 }
 
