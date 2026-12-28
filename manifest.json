@@ -1,6 +1,9 @@
 {
-  "name": "Cardiaq",
+  "name": "Cardiaq Emergency & First Aid",
   "short_name": "Cardiaq",
-  "start_url": "./",
-  "display": "standalone"
+  "start_url": "/Cardiaq/",
+  "scope": "/Cardiaq/",
+  "display": "standalone",
+  "background_color": "#0b0f17",
+  "theme_color": "#d92d20"
 }
