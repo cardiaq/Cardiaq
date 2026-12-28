@@ -38,7 +38,34 @@
       <button id="copyBtn" class="mini-btn" type="button">📋 Copy for Doctor</button>
     </div>
     <div id="status" class="status">Offline ready • Not a doctor</div>
+<!-- Mode bar -->
+<div class="mode-bar">
+  <button type="button" id="btnEmergencyMode" class="active">Emergency</button>
+  <button type="button" id="btnFirstAidMode">First Aid</button>
+</div>
 
+<!-- Always-accessible symptom box (works for cuts, scrapes, burns, etc.) -->
+<form id="symptomForm" class="symptom-box" autocomplete="off">
+  <label for="symptomInput" class="sr-only">Describe the wound or symptom</label>
+  <input
+    id="symptomInput"
+    type="text"
+    placeholder="Type a cut, burn, bite, or symptom (press Enter)..."
+  />
+  <button type="submit" id="submitSymptomBtn">Check</button>
+  <button type="button" id="voiceSymptomBtn" aria-label="Speak symptom">🎤 Speak</button>
+</form>
+
+<!-- Dynamic result card (replaces static/identical output) -->
+<section id="resultCard" class="result-card" aria-live="polite">
+  <div id="resultTag">READY</div>
+  <h2 id="resultTitle">Select an emergency, open First Aid, or type a symptom.</h2>
+  <p id="resultStep"></p>
+  <div class="result-actions">
+    <button type="button" id="prevStepBtn">← Back</button>
+    <button type="button" id="nextStepBtn">Next Step →</button>
+    <button type="button" id="readResultBtn">🔊 Read</button>
+    <button type="button" id="copyDoctorBtn">📋 Copy for Doctor</button>
     <details class="drawer">
       <summary>More (Typed input, API key, disclaimer) • Created by M. Gunaadithya</summary>
       <p class="small">Not a doctor or diagnosis. Follow dispatch instructions.</p>
