@@ -1,10 +1,4 @@
 const PROTOCOLS = {
-  chest: [
-    "Put 112 / 108 on speaker right now.",
-    "Sit them upright. Loosen tight clothes. Do NOT let them walk.",
-    "Ask: Are they awake? Any heart or allergy meds nearby?",
-    "If they pass out and stop breathing normally, start CPR."
-  ],
   choking: [
     "Call 112 / 108 on speaker.",
     "Can they cough hard? Tell them to keep coughing.",
@@ -39,7 +33,7 @@ const PROTOCOLS = {
   ]
 };
 
-let currentKey = "chest";
+let currentKey = "cut_wound";
 let stepIndex = 0;
 
 const stepCounter = document.getElementById("stepCounter");
@@ -61,7 +55,8 @@ function speak(text) {
 }
 
 function renderStep(shouldSpeak = false) {
-  const list = PROTOCOLS[currentKey] || PROTOCOLS.chest;
+  const keys = Object.keys(PROTOCOLS);
+  const list = PROTOCOLS[currentKey] || PROTOCOLS[keys[0]];
   stepIndex = Math.max(0, Math.min(stepIndex, list.length - 1));
   const label = `${currentKey.replace("_", " ").toUpperCase()} • STEP ${stepIndex + 1} OF ${list.length}`;
 
@@ -85,6 +80,7 @@ function renderStep(shouldSpeak = false) {
 
 document.querySelectorAll(".chip").forEach((btn) => {
   btn.onclick = () => {
+    if (!PROTOCOLS[btn.dataset.key]) return;
     currentKey = btn.dataset.key;
     stepIndex = 0;
     renderStep(true);
@@ -123,7 +119,6 @@ function matchText(txt) {
   else if (/cut|wound|scrape|scratch|slice|bleed|blood|glass|nail|broke|broken/.test(t)) currentKey = "cut_wound";
   else if (/cpr|unconscious|not breath|collapse/.test(t)) currentKey = "cpr";
   else if (/stroke|faint|face|speech/.test(t)) currentKey = "faint";
-  else currentKey = "chest";
 
   stepIndex = 0;
   renderStep(true);
@@ -144,7 +139,7 @@ document.getElementById("symptomForm")?.addEventListener("submit", (e) => {
 });
 
 document.getElementById("copyBtn")?.addEventListener("click", async () => {
-  const list = PROTOCOLS[currentKey] || PROTOCOLS.chest;
+  const list = PROTOCOLS[currentKey] || PROTOCOLS.cut_wound;
   const note = [
     `EMERGENCY: ${currentKey.toUpperCase()}`,
     `Time: ${new Date().toLocaleTimeString()}`,
