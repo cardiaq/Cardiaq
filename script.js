@@ -33,7 +33,7 @@ const PROTOCOLS = {
   ]
 };
 
-let currentKey = "cut_wound";
+let currentKey = "";
 let stepIndex = 0;
 
 const stepCounter = document.getElementById("stepCounter");
