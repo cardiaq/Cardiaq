@@ -1,8 +1,9 @@
-const CACHE_NAME = "cardiaq-v1";
+const CACHE_NAME = "cardiaq-v2";
 const FILES_TO_SAVE = [
   "/Cardiaq/",
   "/Cardiaq/index.html",
   "/Cardiaq/script.js",
+  "/Cardiaq/ai-triage.js",
   "/Cardiaq/manifest.json",
   "/Cardiaq/style.css"
 ];
