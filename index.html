@@ -1,86 +1,52 @@
 <!DOCTYPE html>
 <html lang="en">
-<meta name="author" content="M. Gunaadithya">
+<head>
+  <meta name="author" content="M. Gunaadithya">
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <link rel="stylesheet" href="./style.css" />
-  <link rel="manifest" href="./manifest.json" /> 
-  <meta name="google-site-verification" content="WyIkJUr1sBGj9vsBrLab1mK1jKgQfgOERlfAq2jJ7Ng" />
+  <title>Cardiaq — Emergency &amp; First Aid</title>
+  <link rel="stylesheet" href="style.css" />
 </head>
 <body>
   <header class="topbar">
-    <a class="call-huge" href="tel:112">CALL 112</a>
-    <a class="call-huge alt" href="tel:108">CALL 108</a>
-    <button id="speakBtn" class="speak-btn" type="button">🔊 Read</button>
+    <a class="call-btn" href="tel:112">CALL 112</a>
+    <a class="call-btn" href="tel:108">CALL 108</a>
+    <button id="speakBtn" type="button">Read</button>
   </header>
 
-  <main class="wrap">
-    <section class="grid-chips" aria-label="Instant emergencies">
-      <button class="chip" data-key="choking">😮‍💨 Choking</button>
-      <button class="chip" data-key="bleeding">🩸 Bleeding</button>
-      <button class="chip" data-key="cpr">⚡ Not Breathing</button>
-      <button class="chip" data-key="faint">🧠 Faint / Stroke</button>
-    </section>
+  <main class="container">
+    <div class="chips" role="group" aria-label="Quick emergencies">
+      <button type="button" class="chip" data-topic="choking">Choking</button>
+      <button type="button" class="chip" data-topic="bleeding">Bleeding</button>
+      <button type="button" class="chip" data-topic="breathing">Not Breathing</button>
+      <button type="button" class="chip" data-topic="faint">Faint / Stroke</button>
+      <button type="button" class="chip" data-topic="chest">Chest</button>
+    </div>
 
-    <section class="step-card">
-      <div id="stepCounter" class="badge">TAP AN EMERGENCY ABOVE</div>
-      <h1 id="stepText" class="big-step">Call 112 or 108 now if someone is collapsing.</h1>
-      <div class="nav-row">
-        <button id="prevBtn" class="nav-btn" type="button">← Back</button>
-        <button id="nextBtn" class="nav-btn primary" type="button">Next Step →</button>
+    <section id="resultCard" class="card" hidden>
+      <div id="resultTag" class="tag">READY</div>
+      <h2 id="resultTitle">Select a symptom or emergency</h2>
+      <p id="resultStep">Type a cut, burn, bite, or symptom and press Check.</p>
+      <div class="actions">
+        <button id="prevStepBtn" type="button">Back</button>
+        <button id="nextStepBtn" type="button">Next Step</button>
+        <button id="copyBtn" type="button">Copy for Doctor</button>
       </div>
     </section>
 
-    <div class="row-actions">
-      <button id="micBtn" class="mini-btn" type="button">🎤 Speak</button>
-      <button id="copyBtn" class="mini-btn" type="button">📋 Copy for Doctor</button>
-    </div>
-    <div id="status" class="status">Offline ready • Not a doctor</div>
-<!-- Mode bar -->
-<div class="mode-bar">
-  <button type="button" id="btnEmergencyMode" class="active">Emergency</button>
-  <button type="button" id="btnFirstAidMode">First Aid</button>
-</div>
-
-<!-- Always-accessible symptom box (works for cuts, scrapes, burns, etc.) -->
-<form id="symptomForm" class="symptom-box" autocomplete="off">
-  <label for="symptomInput" class="sr-only">Describe the wound or symptom</label>
-  <input
-    id="symptomInput"
-    type="text"
-    placeholder="Type a cut, burn, bite, or symptom (press Enter)..."
-  />
-  <button type="submit" id="submitSymptomBtn">Check</button>
-  <button type="button" id="voiceSymptomBtn" aria-label="Speak symptom">🎤 Speak</button>
-</form>
-
-<!-- Dynamic result card (replaces static/identical output) -->
-<section id="resultCard" class="result-card" aria-live="polite">
-  <div id="resultTag">READY</div>
-  <h2 id="resultTitle">Select an emergency, open First Aid, or type a symptom.</h2>
-  <p id="resultStep"></p>
-  <div class="result-actions">
-    <button type="button" id="prevStepBtn">← Back</button>
-    <button type="button" id="nextStepBtn">Next Step →</button>
-    <button type="button" id="readResultBtn">🔊 Read</button>
-    <button type="button" id="copyDoctorBtn">📋 Copy for Doctor</button>
-    <details class="drawer">
-      <summary>More (Typed input, API key, disclaimer) • Created by M. Gunaadithya</summary>
-      <p class="small">Not a doctor or diagnosis. Follow dispatch instructions.</p>
-      <textarea id="promptInput" placeholder="Optional typed note..."></textarea>
-      <button id="sendBtn" class="mini-btn" type="button">Match Note</button>
-      <input id="apiKeyInput" type="password" placeholder="Optional Gemini API key" />
-      <button id="saveKeyBtn" class="mini-btn" type="button">Save Key</button>
-    </details>
+    <form id="symptomForm" class="form-row">
+      <label for="symptomInput">Describe the wound or symptom</label>
+      <input
+        id="symptomInput"
+        type="text"
+        placeholder="Type a cut, burn, bite, or symptom (press Enter)..."
+        autocomplete="off"
+      />
+      <button id="submitSymptomBtn" type="submit">Check</button>
+    </form>
   </main>
-<script src="./ai-triage.js"></script>
-  <script src="./script.js"></script>
-  <script>
-    if ("serviceWorker" in navigator) {
-      window.addEventListener("load", () => {
-        navigator.serviceWorker.register("/Cardiaq/sw.js");
-      });
-    }
-  </script>  
+
+  <script src="ai-triage.js"></script>
+  <script src="script.js"></script>
 </body>
 </html>
